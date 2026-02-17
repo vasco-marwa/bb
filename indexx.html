@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Prediction</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #00c6ff, #00a86b);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            width: 380px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        h2 {
+            color: #0077b6;
+            margin-bottom: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            background: linear-gradient(to right, #0077b6, #00a86b);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #007f5f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🌦 Weather Prediction</h2>
+
+    <div class="grid">
+        <input id="f1" placeholder="Feature 1">
+        <input id="f2" placeholder="Feature 2">
+        <input id="f3" placeholder="Feature 3">
+        <input id="f4" placeholder="Feature 4">
+        <input id="f5" placeholder="Feature 5">
+        <input id="f6" placeholder="Feature 6">
+    </div>
+
+    <button onclick="predict()">Predict Weather</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function predict() {
+    let features = [
+        parseFloat(f1.value),
+        parseFloat(f2.value),
+        parseFloat(f3.value),
+        parseFloat(f4.value),
+        parseFloat(f5.value),
+        parseFloat(f6.value)
+    ];
+
+    fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({features: features})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "Predicted Weather: " + data.prediction;
+    })
+    .catch(() => {
+        document.getElementById("result").innerHTML =
+            "Backend haijapatikana";
+    });
+}
+</script>
+
+</body>
+</html>
